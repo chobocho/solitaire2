@@ -1,8 +1,9 @@
 apply plugin: 'com.android.application'
 
 android {
-    compileSdkVersion 34
-    buildToolsVersion "34.0.0"
+    namespace "com.chobocho.main"
+    compileSdk 36
+    buildToolsVersion "36.0.0"
 
     def versionPropsFile = file('versioninfo.properties')
     def Properties versionInfo = new Properties()
@@ -54,8 +55,8 @@ android {
 
     defaultConfig {
         applicationId "com.chobocho.solitaire"
-        minSdkVersion 31
-        targetSdkVersion 34
+        minSdkVersion 26
+        targetSdkVersion 36
         versionCode releaseVersionCode
         versionName "${versionHeader}.${thisYear}${thisMonth}${monthVersion}.${buildCount}"
         setProperty("archivesBaseName", "solitaire_$versionName")
