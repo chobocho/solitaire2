@@ -22,7 +22,7 @@ public class BoardProfile {
     public static int cardH = 180;
     public static int cardG = 10;
     public static int cardGapHeight = 10;
-	
+
     public int bgImage;
     String version ="";
 

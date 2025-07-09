@@ -46,7 +46,7 @@ public class IdleDrawEngineImpl implements DrawEngine {
         g.drawBitmap(buttonImages[PLAY_GAME_IMAGE], null, new Rect( x1,  y1, x1+400, y1+200), paint);
         AndroidLog.i(TAG, "Event:" + Integer.toString(x1) + " : " + Integer.toString(y1));
 
-        paint.setTextSize(cardGapH);
+        paint.setTextSize(cardGapH/2);
         paint.setColor(Color.BLUE);
         g.drawText("Version: " + boardProfile.getVersion(), gap, screenH - cardGapH, paint);
     }
@@ -66,6 +66,4 @@ public class IdleDrawEngineImpl implements DrawEngine {
             }
         }
     }
-
-
 }
