@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solitaire 개발 히스토리</title>
+  <style>
+    body { font-family: "Malgun Gothic", sans-serif; margin: 24px; line-height: 1.6; color: #222; }
+    h1 { border-bottom: 2px solid #1b5e20; padding-bottom: 8px; }
+    h2 { color: #1b5e20; margin-top: 28px; }
+    ul { margin: 8px 0; }
+    code { background: #f0f0f0; padding: 1px 5px; border-radius: 4px; }
+    .date { color: #666; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>Solitaire 개발 히스토리</h1>
+
+  <h2>2026-07-22 — SDK 37.1 지원 및 WebView 전환 코드 리뷰/수정</h2>
+  <p class="date">대상: WebView 기반 Solitaire (compileSdk 37.1)</p>
+  <ul>
+    <li><b>namespace 불일치 수정</b>: <code>build.gradle</code>의 namespace를 <code>com.chobocho.main</code>에서 실제 코드 패키지인 <code>com.chobocho.solitaire</code>로 변경하여 <code>R</code> 클래스 참조 오류를 해결했습니다.</li>
+    <li><b>앱 크래시 수정</b>: <code>activity_main.xml</code>이 Android Studio 기본 템플릿(Toolbar/FAB/NavHostFragment)으로 남아 있어 <code>MainActivity</code>가 찾는 WebView(<code>@id/gameview</code>)가 없었습니다. 전체 화면 WebView 레이아웃으로 교체했습니다.</li>
+    <li><b>불필요한 템플릿 리소스 제거</b>: 삭제된 Fragment 클래스 및 미포함 Material/Navigation 라이브러리를 참조하던 <code>content_main.xml</code>, <code>fragment_first.xml</code>, <code>fragment_second.xml</code>, <code>menu_main.xml</code>, <code>nav_graph.xml</code>과 관련 문자열을 정리했습니다.</li>
+    <li><b>AndroidManifest 정리</b>: AGP 8에서 더 이상 지원하지 않는 <code>package</code> 속성을 제거했습니다(namespace로 대체).</li>
+    <li><b>SDK 37 지원</b>: <code>targetSdkVersion</code>을 36에서 37로 상향했습니다. (compileSdk 37 + compileSdkMinor 1 = SDK 37.1)</li>
+    <li><b>의존성 현행화</b>: <code>appcompat 1.1.0 → 1.7.0</code>, <code>junit 4.12 → 4.13.2</code>, 테스트 라이브러리 최신화. 미사용 <code>constraintlayout</code> 및 잘못된 <code>testImplementation project(':app')</code>를 제거했습니다.</li>
+    <li><b>Kotlin stdlib 중복 클래스 해결</b>: appcompat가 전이로 가져오는 구버전 <code>kotlin-stdlib-jdk8:1.6.21</code>이 <code>kotlin-stdlib:1.8.22</code>와 충돌하여, resolutionStrategy로 jdk7/jdk8 stdlib 버전을 1.8.22로 정렬했습니다.</li>
+    <li><b>검증</b>: <code>assembleDebug</code> 및 <code>assembleRelease</code>(R8/proguard 포함) 빌드 모두 성공을 확인했습니다.</li>
+  </ul>
+</body>
+</html>
