@@ -16,6 +16,14 @@
 <body>
   <h1>Solitaire 개발 히스토리</h1>
 
+  <h2>2027-01-01 — 뒤로 가기와 종료를 프리셀과 같게 (웹 게임 2.6.1)</h2>
+  <p class="date">solitaire_web도 함께 고침 (3ee09a6, 브랜치 feat/android-app-bridge)</p>
+  <ul>
+    <li><b>뒤로 가기</b>: 종료할지 묻는 중에 한 번 더 누르면 종료합니다. 앱을 켜고 아무것도 누르지 않았을 때도 바로 닫히지 않고 묻습니다.</li>
+    <li><b>통로</b>: 앱이 <code>window.solitaireBack()</code>을 부르고, 게임은 <code>SolitaireApp.postMessage('exit')</code>로 닫아 달라고 합니다. <code>window.close()</code>를 바꿔치던 임시 방법은 뺐습니다.</li>
+    <li><b>검증</b>: 웹 게임 단위 시험 52/52와 브라우저 시험, 릴리스 AAB(린트 포함) 빌드. Galaxy S25에 코드 축소를 거친 시험용 앱을 따로 설치해, 시작 화면과 게임 중의 뒤로 가기 두 번, "종료" 단추, 이어하기를 확인했습니다.</li>
+  </ul>
+
   <h2>2027-01-01 — 프리셀의 개선 사항 옮기기 (웹 게임 2.6.0)</h2>
   <p class="date">참고: freecell 저장소의 안드로이드 앱과 빌드</p>
   <ul>

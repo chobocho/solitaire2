@@ -13,7 +13,6 @@ import android.webkit.JavascriptInterface;
 import android.webkit.JsResult;
 import android.webkit.WebChromeClient;
 import android.webkit.WebView;
-import android.webkit.WebViewClient;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.appcompat.app.AppCompatActivity;
@@ -73,24 +72,24 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * 뒤로 가기는 게임에 맡긴다. 게임은 기록을 몇 칸 쌓아 두고(웹 게임의 src/leave.ts), 한 칸 뒤로 가면
-     * 열린 창을 닫거나 종료할지 묻는다. 쌓인 칸이 없으면(아직 한 번도 누르지 않았으면) 바로 닫는다.
+     * 뒤로 가기는 게임에 맡긴다. 게임은 열린 창을 닫거나 종료할지 묻고 "done" 을 돌려준다. 묻는 중에 한 번 더 누르면 종료한다.
+     * 게임을 아직 읽는 중이라 받을 함수가 없으면 바로 닫는다.
      */
     private void letGameHandleBack() {
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
                 WebView webview = findViewById(R.id.gameview);
-                if (webview.canGoBack()) {
-                    webview.goBack();
-                } else {
-                    finish();
-                }
+                webview.evaluateJavascript("window.solitaireBack ? window.solitaireBack() : 'none'", result -> {
+                    if (!"\"done\"".equals(result)) {     // 결과는 JSON 이라 따옴표가 붙어 온다
+                        finish();
+                    }
+                });
             }
         });
     }
 
-    /** 게임이 앱에 부탁하는 통로. 앱에 든 우리 페이지만 열므로 안전하다. */
+    /** 게임이 앱에 부탁하는 통로. 약속은 웹 게임의 src/leave.ts 에 있다. 앱에 든 우리 페이지만 열므로 안전하다. */
     private class GameBridge {
         /** WebView 의 스레드에서 불린다. */
         @JavascriptInterface
@@ -114,17 +113,8 @@ public class MainActivity extends AppCompatActivity {
         WebView webview = (WebView) findViewById(R.id.gameview);
         webview.getSettings().setJavaScriptEnabled(true);
         webview.getSettings().setDomStorageEnabled(true);
+        // 페이지를 불러오기 전에 넣어야 첫 페이지부터 window.SolitaireApp 이 보인다.
         webview.addJavascriptInterface(new GameBridge(), "SolitaireApp");
-        webview.setWebViewClient(new WebViewClient() {
-            /**
-             * 게임의 "종료"는 window.close() 를 부르는데, 크로미움은 스크립트가 열지 않은 창을 닫아 주지 않는다
-             * (onCloseWindow 도 오지 않는다). 그래서 그 함수를 앱을 닫는 것으로 바꿔 둔다.
-             */
-            @Override
-            public void onPageFinished(WebView view, String url) {
-                view.evaluateJavascript("window.close = function () { SolitaireApp.postMessage('exit'); };", null);
-            }
-        });
         webview.loadUrl("file:///android_asset/index.html");
 
         webview.setWebChromeClient(new WebChromeClient() {
