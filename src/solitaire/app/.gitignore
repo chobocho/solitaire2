@@ -1,1 +1,5 @@
 /build
+# 안드로이드 스튜디오가 서명해 내보내는 자리
+/release/
+# 이 PC 의 빌드 횟수
+/buildcount.properties

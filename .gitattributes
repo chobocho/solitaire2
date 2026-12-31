@@ -1,0 +1,3 @@
+# 윈도우에서 받아도 bash 가 읽을 수 있게
+*.sh text eol=lf
+gradlew text eol=lf

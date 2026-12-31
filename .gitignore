@@ -3,3 +3,8 @@
 /solitaire.jks
 /doc/playstore
 /apk
+
+# IDE 설정 (공통)
+.idea/
+# build-android 가 모으는 결과물
+/output/
