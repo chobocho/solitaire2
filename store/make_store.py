@@ -2,10 +2,11 @@
 
     python store/make_store.py <solitaire_web 저장소>
 
-raw/ 의 S25 실제 캡처(1080x2340)와 게임(solitaire_web)의 원화로 만든다. 새 화면을 찍으면 raw/ 의 파일만 바꾸고 다시 돌린다.
+raw/ 의 S25 실제 캡처(1080x2340), raw/tablet/ 의 Tab S8 실제 캡처(1600x2560)와 게임(solitaire_web)의 원화로 만든다. 새 화면을 찍으면 raw/ 의 파일만 바꾸고 다시 돌린다.
 - icon_512.png        앱 아이콘 (512x512). 모서리는 Play 가 둥글린다
 - feature_1024x500.png 그래픽 이미지
 - phone_N_*.jpg       휴대전화 스크린샷 (1440x2560, 9:16). 캡처는 줄이거나 늘이지 않고, 상태바만 잘라 그대로 넣는다
+- tablet_N_*.jpg      태블릿 스크린샷 (1800x3200, 9:16). 7인치와 10인치 칸에 함께 쓴다. 태블릿에는 상태바가 없어 자르지 않는다
 """
 import pathlib
 import sys
@@ -30,6 +31,11 @@ SHOTS = [                            # (raw 이름, 제목, 배경 타일)
     ("decorate", "내 취향대로 화면 꾸미기", "felt"),
     ("help", "처음이어도 쉬운 도움말", "felt"),
 ]
+TABLET_TITLES = {                    # 태블릿에서 다르게 쓰는 제목. 나머지는 SHOTS 와 같다
+    "title": "태블릿에서도 한 판, 솔리테어",
+    "play": "넓은 화면에서 시원하게",
+    "blue": "기분 따라 파란 펠트",
+}
 
 
 def font(size, weight=800):
@@ -84,17 +90,27 @@ def save(img, name, **how):
     print(f"{name} {img.size} {(HERE / name).stat().st_size // 1024} KB")
 
 
-def phone_shot(i, name, title, bg):
-    W, H = 1440, 2560
-    c = tiled((W, H), bg, .55).convert("RGBA")
-    s = framed(screen(name), 44, 14)
-    x, y = (W - s.width) // 2, H - s.height - 34
+def shot(out, size, img, title, bg, gold, text, bottom):
+    """펠트 바탕에 제목을 쓰고 그 아래에 화면을 원본 크기로 얹는다."""
+    W, H = size
+    c = tiled(size, bg, .55).convert("RGBA")
+    s = framed(img, 44, 14)
+    x, y = (W - s.width) // 2, H - s.height - bottom
     shadowed(c, s, (x, y), 28, 14)
-    d, f = ImageDraw.Draw(c), font(96)
+    d, f = ImageDraw.Draw(c), font(text)
     cx, cy = W // 2, y // 2 + 4
     d.text((cx, cy + 5), title, font=f, fill=(0, 0, 0, 150), anchor="mm")
-    d.text((cx, cy), title, font=f, fill=GOLD if i % 2 else WHITE, anchor="mm")
-    save(c, f"phone_{i}_{name}.jpg", quality=95, subsampling=0)
+    d.text((cx, cy), title, font=f, fill=GOLD if gold else WHITE, anchor="mm")
+    save(c, out, quality=95, subsampling=0)
+
+
+def phone_shot(i, name, title, bg):
+    shot(f"phone_{i}_{name}.jpg", (1440, 2560), screen(name), title, bg, i % 2, 96, 34)
+
+
+def tablet_shot(i, name, title, bg):
+    img = Image.open(RAW / "tablet" / f"{name}.png").convert("RGB")
+    shot(f"tablet_{i}_{name}.jpg", (1800, 3200), img, TABLET_TITLES.get(name, title), bg, i % 2, 120, 86)
 
 
 def feature():
@@ -122,5 +138,6 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as pool:
         jobs = [pool.submit(icon), pool.submit(feature)]
         jobs += [pool.submit(phone_shot, n, *shot) for n, shot in enumerate(SHOTS, 1)]
+        jobs += [pool.submit(tablet_shot, n, *shot) for n, shot in enumerate(SHOTS, 1)]
         for job in jobs:
             job.result()
