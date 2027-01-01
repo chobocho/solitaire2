@@ -1,6 +1,9 @@
 /src/solitaire/.idea
 /src/solitaire/app/libs
 /solitaire.jks
+# 서명 키는 어느 폴더에 있어도 올리지 않는다
+*.jks
+*.keystore
 /doc/playstore
 /apk
 

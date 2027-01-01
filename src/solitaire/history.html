@@ -16,6 +16,13 @@
 <body>
   <h1>Solitaire 개발 히스토리</h1>
 
+  <h2>2027-01-01 — 서명 키 파일을 커밋하지 않게 막기</h2>
+  <p class="date">저장소 보안 점검에서 나온 것</p>
+  <ul>
+    <li><b>.gitignore</b>: 저장소 맨 위의 <code>solitaire.jks</code>만 막던 것을, 모든 폴더의 <code>*.jks</code>와 <code>*.keystore</code>로 넓혔습니다.</li>
+    <li><b>점검 결과</b>: 지난 커밋까지 살펴 서명 키, API 키, 비밀번호가 올라간 적이 없는 것을 확인했습니다.</li>
+  </ul>
+
   <h2>2027-01-01 — README를 최신 소스에 맞게 고치고 스크린샷 추가</h2>
   <p class="date">웹 게임 2.6.1 기준</p>
   <ul>
