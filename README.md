@@ -82,7 +82,6 @@ python store/make_store.py <solitaire_web 저장소>               # Play 스토
 |---|---|
 | `src/solitaire/` | 안드로이드 프로젝트 |
 | `src/solitaire/app/src/main/assets/index.html` | 앱에 든 웹 게임 |
-| `src/solitaire/history.html` | 개발 이력 |
 | `store/` | Play 스토어 등록 이미지와 원본 캡처 |
 | `doc/` | README의 스크린샷 |
 

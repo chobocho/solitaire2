@@ -11,3 +11,6 @@
 .idea/
 # build-android 가 모으는 결과물
 /output/
+# 개발 이력은 이 PC 에만 둔다
+history.html
+history_*.html
